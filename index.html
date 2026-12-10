@@ -54,35 +54,20 @@
     />
 
     <!-- Favicon -->
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.png" type="image/svg+xml" />
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <!-- ==================== ICON SPRITE ==================== -->
-    <!-- Satu sumber untuk ikon yang dipakai di lebih dari satu tempat.
-         Dipakai lewat <use href="#icon-search" /> — lihat style.css (.svg-sprite) -->
-    <svg class="svg-sprite" aria-hidden="true" focusable="false">
-      <symbol
-        id="icon-search"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <line x1="16.5" y1="16.5" x2="21" y2="21" />
-      </symbol>
-    </svg>
-
     <!-- ==================== NAVBAR ==================== -->
     <header class="header">
       <nav class="navbar container" aria-label="Primary">
         <!-- Logo -->
-        <a href="#home" class="logo">Hadi<span>.</span></a>
+        <a href="#home" class="logo">
+          <img src="images/logo-nama.webp" alt="Hadi" />
+        </a>
 
         <div class="nav-actions">
           <!-- Navigation -->
@@ -112,20 +97,6 @@
             </li>
           </ul>
 
-          <!-- Quick Search Button -->
-          <button
-            class="search-trigger"
-            type="button"
-            aria-haspopup="dialog"
-            aria-keyshortcuts="Meta+K Control+K"
-            aria-label="Open quick search"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <use href="#icon-search" />
-            </svg>
-            <span class="search-trigger-label">Ctrl+K</span>
-          </button>
-
           <!-- Mobile Menu Button -->
           <button
             class="menu-toggle"
@@ -150,10 +121,7 @@
 
             <h1 class="hero-title">Front-End Web Developer</h1>
 
-            <p class="hero-role">
-              Information Systems Student <span aria-hidden="true">•</span>
-              Exploring Full-Stack
-            </p>
+            <p class="hero-role">Exploring Full-Stack</p>
 
             <div class="hero-buttons">
               <a href="#projects" class="btn btn-primary"> View Projects </a>
@@ -221,33 +189,63 @@
 
             <div class="skills-grid">
               <div class="skill-card">
-                <h4>HTML</h4>
-                <p>Structure & Semantic HTML</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg"
+                  alt="HTML"
+                  title="HTML"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>CSS</h4>
-                <p>Layout, Styling & Responsive Design</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg"
+                  alt="CSS"
+                  title="CSS"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>JavaScript</h4>
-                <p>Interactive Web Development</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg"
+                  alt="JavaScript"
+                  title="JavaScript"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>TypeScript</h4>
-                <p>Type-Safe JavaScript</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg"
+                  alt="TypeScript"
+                  title="TypeScript"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>Tailwind CSS</h4>
-                <p>Utility-First CSS Framework</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/tailwindcss/tailwindcss-original.svg"
+                  alt="Tailwind CSS"
+                  title="Tailwind CSS"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>Next.js</h4>
-                <p>React Framework for the Web</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nextjs/nextjs-original.svg"
+                  alt="Next.js"
+                  title="Next.js"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>
@@ -258,13 +256,23 @@
 
             <div class="skills-grid">
               <div class="skill-card">
-                <h4>PostgreSQL</h4>
-                <p>Relational Database</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/postgresql/postgresql-original.svg"
+                  alt="PostgreSQL"
+                  title="PostgreSQL"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>Supabase</h4>
-                <p>Database, Auth & Storage Platform</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/supabase/supabase-original.svg"
+                  alt="Supabase"
+                  title="Supabase"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>
@@ -275,18 +283,33 @@
 
             <div class="skills-grid">
               <div class="skill-card">
-                <h4>Git</h4>
-                <p>Version Control</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg"
+                  alt="Git"
+                  title="Git"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>GitHub</h4>
-                <p>Code Repository</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/github/github-original.svg"
+                  alt="GitHub"
+                  title="GitHub"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div class="skill-card">
-                <h4>VS Code</h4>
-                <p>Code Editor</p>
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/vscode/vscode-original.svg"
+                  alt="VS Code"
+                  title="VS Code"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>
@@ -640,58 +663,6 @@
         <p>&copy; 2026 Hadi Saputra. All Rights Reserved.</p>
       </div>
     </footer>
-
-    <!-- ==================== QUICK SEARCH DIALOG ==================== -->
-    <dialog class="search-dialog" id="search-dialog" aria-label="Quick search">
-      <div class="search-panel">
-        <div class="search-bar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#icon-search" />
-          </svg>
-
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            placeholder="Search sections and projects…"
-            aria-label="Search sections and projects"
-            role="combobox"
-            aria-expanded="true"
-            aria-controls="search-results"
-            aria-autocomplete="list"
-            autocomplete="off"
-            spellcheck="false"
-            autofocus
-          />
-
-          <button
-            type="button"
-            class="search-kbd search-close"
-            aria-label="Close search"
-          >
-            Esc
-          </button>
-        </div>
-
-        <ul
-          class="search-results"
-          id="search-results"
-          role="listbox"
-          aria-label="Search results"
-        ></ul>
-
-        <p class="search-empty" id="search-empty" hidden>
-          No matching sections or projects.
-        </p>
-
-        <div class="search-footer">
-          <span class="footer-kbd"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-          <span class="footer-kbd"><kbd>Enter</kbd> Open</span>
-          <span class="footer-kbd"><kbd>Esc</kbd> Close</span>
-          <span class="footer-touch">Tap a result to open</span>
-        </div>
-      </div>
-    </dialog>
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script src="script.js"></script>

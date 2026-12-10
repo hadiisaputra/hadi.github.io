@@ -29,14 +29,6 @@ ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 button { font-family: inherit; border: none; background: none; cursor: pointer; }
 
-/* Wadah simbol ikon (SVG sprite) — tak terlihat, tak memakan ruang tata letak */
-.svg-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .container { width: min(92%, var(--container)); margin: 0 auto; }
 .section { padding: 96px 0; }
 
@@ -82,8 +74,27 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   align-items: center;
   justify-content: space-between;
 }
-.logo { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
-.logo span { color: var(--accent); }
+.logo { position: relative; display: inline-flex; align-items: center; }
+.logo img { display: block; height: 40px; width: auto; }
+.logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 57%
+  );
+  background-size: 220% 100%;
+  mix-blend-mode: screen;
+  animation: logo-shine 4.5s ease-in-out infinite;
+}
+@keyframes logo-shine {
+  0%, 68% { background-position: 200% 0; }
+  100% { background-position: -120% 0; }
+}
 .nav-menu { display: flex; align-items: center; gap: 4px; }
 .nav-link {
   color: var(--muted);
@@ -105,26 +116,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 }
 .menu-toggle:hover { background: var(--surface); }
 
-/* Quick search trigger (pojok kanan navbar) */
-.nav-actions { display: flex; align-items: center; gap: 8px; }
-.search-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--muted-2);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color var(--transition), color var(--transition), background var(--transition);
-}
-.search-trigger:hover { border-color: var(--text); color: var(--text); }
-.search-trigger svg { width: 14px; height: 14px; flex-shrink: 0; }
+.nav-actions { display: flex; align-items: center; }
 
 /* ============ HERO ============ */
 .hero { min-height: 88vh; display: flex; align-items: center; padding-top: 80px; }
@@ -193,20 +185,24 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   color: var(--text);
 }
 .skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 .skill-card {
-  padding: 18px 16px;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: border-color var(--transition);
 }
 .skill-card:hover { border-color: var(--text); }
-.skill-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
-.skill-card p { color: var(--muted-2); font-size: 0.82rem; }
+.skill-card img { width: 36px; height: 36px; object-fit: contain; }
 
 /* ============ JOURNEY ============ */
 .journey { background: var(--surface); }
@@ -392,125 +388,12 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 }
 .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
 .back-to-top:hover { color: var(--text); border-color: var(--text); transform: translateY(0); }
-/* ============ QUICK SEARCH DIALOG ============ */
-.search-dialog {
-  width: min(92%, 520px);
-  margin: 12vh auto auto; /* anchor ke atas, tetap terpusat horizontal */
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 0 20px 50px rgba(10, 10, 10, 0.18);
-  overflow: auto;
-}
-.search-dialog::backdrop { background: rgba(10, 10, 10, 0.45); }
-.search-dialog[open] { animation: search-in 0.16s ease; }
-@keyframes search-in {
-  from { opacity: 0; transform: translateY(-8px); }
-}
-.search-panel { display: flex; flex-direction: column; }
-.search-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
-}
-.search-bar > svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: var(--muted-2);
-}
-.search-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  font: inherit;
-  font-size: 0.95rem;
-  color: var(--text);
-}
-.search-input::placeholder { color: var(--muted-2); }
-.search-input::-webkit-search-cancel-button { display: none; }
-.search-kbd {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--muted-2);
-  font-family: inherit;
-  font-size: 0.7rem;
-  font-weight: 500;
-  line-height: 1;
-  padding: 4px 7px;
-  cursor: pointer;
-  transition: border-color var(--transition), color var(--transition);
-}
-.search-kbd:hover { border-color: var(--text); color: var(--text); }
-.search-results {
-  list-style: none;
-  margin: 0;
-  padding: 6px;
-  max-height: min(46vh, 300px);
-  overflow-y: auto;
-}
-.search-results li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 10px;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-.search-results li.is-active { background: var(--surface); }
-.search-result-label { font-size: 0.9rem; font-weight: 500; }
-.search-result-sub {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  flex-shrink: 0;
-}
-.search-empty {
-  padding: 26px 16px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--muted-2);
-}
-.search-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 0.72rem;
-  color: var(--muted-2);
-}
-.search-footer kbd {
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 0.68rem;
-  padding: 1px 5px;
-  margin-right: 3px;
-}
-/* Hint sentuh: hanya tampil di layar mobile (lihat blok @media di bawah) */
-.footer-touch { display: none; }
-
 /* ============ RESPONSIVE ============ */
 @media (max-width: 900px) {
   .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
   .hero-image { order: -1; }
   .hero-buttons { justify-content: center; }
   .profile-placeholder { width: 220px; height: 220px; }
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -520,6 +403,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   .section-header { margin-bottom: 36px; }
 
   /* ---------- NAVBAR ---------- */
+  .logo img { width: 40px; height: 40px; object-fit: cover; }
   .nav-menu {
     position: absolute;
     top: var(--nav-height);
@@ -538,21 +422,10 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   .nav-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
   .menu-toggle { display: flex; }
 
-  /* Tombol quick search: jadi ikon kotak 40px seperti .menu-toggle.
-     Label shortcut disembunyikan — perangkat sentuh tak punya keyboard fisik. */
-  .nav-actions { gap: 2px; }
-  .search-trigger {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: transparent;
-    color: var(--text);
-  }
-  .search-trigger:hover { background: var(--surface); border-color: transparent; color: var(--text); }
-  .search-trigger-label { display: none; }
-  .search-trigger svg { width: 18px; height: 18px; }
+  /* ---------- SKILLS ---------- */
+  .skills-grid { gap: 10px; }
+  .skill-card { width: 80px; height: 80px; }
+  .skill-card img { width: 32px; height: 32px; }
 
   /* ---------- HERO ---------- */
   .hero { padding-top: 72px; }
@@ -568,7 +441,6 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   .btn { width: 100%; }
 
   /* ---------- SKILLS / JOURNEY / PROJECTS ---------- */
-  .skills-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .timeline::before { left: 32px; }
   .timeline-item { gap: 14px; }
@@ -595,30 +467,6 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
     height: min(13px, 3.4vw);
   }
 
-  /* ---------- QUICK SEARCH: dialog ----------
-     Lebar lebih lega, anchor tepat di bawah navbar, dan target sentuh
-     diperbesar. Input 16px mencegah auto-zoom otomatis di iOS/Safari. */
-  .search-dialog {
-    width: min(96%, 520px);
-    margin-top: calc(var(--nav-height) + 12px);
-    max-height: calc(100vh - 88px);
-    max-height: calc(100dvh - 88px); /* ikuti tinggi viewport saat keyboard terbuka */
-  }
-  .search-bar { padding: 14px; gap: 12px; }
-  .search-input { font-size: 16px; }
-  .search-kbd { padding: 9px 12px; font-size: 0.75rem; }
-  .search-results {
-    max-height: min(48vh, 340px);
-    max-height: min(48dvh, 340px);
-    padding: 6px;
-  }
-  .search-results li { padding: 13px 12px; }
-  .search-result-label { font-size: 0.95rem; }
-
-  /* Shortcut keyboard diganti hint sentuh */
-  .footer-kbd { display: none; }
-  .footer-touch { display: inline; }
-  .search-footer { justify-content: center; padding: 9px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
