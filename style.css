@@ -85,12 +85,13 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   pointer-events: none;
   background: linear-gradient(
     110deg,
-    transparent 43%,
+    transparent 47%,
     rgba(255, 255, 255, 0.9) 50%,
-    transparent 57%
+    transparent 53%
   );
-  background-size: 220% 100%;
-  mix-blend-mode: screen;
+  background-size: 250% 100%;
+  -webkit-mask: url("images/logo-nama.png") center / 100% 100% no-repeat;
+  mask: url("images/logo-nama.png") center / 100% 100% no-repeat;
   animation: logo-shine 4.5s ease-in-out infinite;
 }
 @keyframes logo-shine {
