@@ -3,13 +3,13 @@
 :root {
   --primary: #282d32;
   --secondary: #c1cad2;
-  --bg: #ffffff;
-  --surface: #f3f5f6;
-  --text: var(--primary);
-  --muted: #58636c;
-  --muted-2: #73808a;
-  --accent: var(--primary);
-  --border: var(--secondary);
+  --bg: var(--primary);
+  --surface: #343a40;
+  --text: #ffffff;
+  --muted: var(--secondary);
+  --muted-2: #aab5be;
+  --accent: var(--secondary);
+  --border: rgba(193, 202, 210, 0.28);
   --radius: 8px;
   --radius-pill: 999px;
   --container: 1080px;
@@ -126,7 +126,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   display: flex;
   align-items: center;
   padding-top: 80px;
-  background: radial-gradient(ellipse at 82% 45%, rgba(193, 202, 210, 0.42), transparent 36%);
+  background: radial-gradient(ellipse at 82% 45%, rgba(193, 202, 210, 0.12), transparent 36%);
 }
 .hero-container {
   display: grid;
@@ -156,17 +156,17 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   font-weight: 500;
   transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
-.btn-primary { background: var(--primary); color: #fff; }
-.btn-primary:hover { background: #414950; }
-.btn-secondary { background: #fff; border: 1px solid var(--secondary); color: var(--text); }
-.btn-secondary:hover { border-color: var(--primary); background: var(--surface); }
+.btn-primary { background: var(--secondary); color: var(--primary); }
+.btn-primary:hover { background: #ffffff; }
+.btn-secondary { background: transparent; border: 1px solid var(--secondary); color: var(--text); }
+.btn-secondary:hover { border-color: var(--secondary); background: var(--surface); }
 
 .hero-image { display: flex; justify-content: center; }
 .profile-placeholder {
   width: 260px; height: 260px;
   border-radius: 50%;
   overflow: hidden;
-  border: 6px solid #fff;
+  border: 6px solid var(--primary);
   box-shadow: 0 0 0 1px var(--secondary), 0 20px 48px rgba(40, 45, 50, 0.14);
 }
 .profile-placeholder img { width: 100%; height: 100%; object-fit: cover; }
@@ -207,13 +207,13 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 .skill-card:hover {
-  border-color: var(--primary);
+  border-color: var(--secondary);
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(40, 45, 50, 0.08);
 }
@@ -264,14 +264,14 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 .project-card {
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 .project-card:hover {
-  border-color: var(--primary);
+  border-color: var(--secondary);
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(40, 45, 50, 0.1);
 }
@@ -283,9 +283,9 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   z-index: 1;
   padding: 3px 8px;
   border-radius: var(--radius-pill);
-  background: var(--bg);
+  background: var(--secondary);
   border: 1px solid var(--border);
-  color: var(--accent);
+  color: var(--primary);
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -357,8 +357,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   padding: clamp(8px, 1.4vw, 10px) clamp(10px, 2vw, 18px);
   border: 1px solid rgba(193, 202, 210, 0.55);
   border-radius: var(--radius-pill);
-  background: var(--bg);
-  color: var(--text);
+  background: var(--secondary);
+  color: var(--primary);
   font-size: clamp(0.78rem, 1.5vw, 0.9rem);
   font-weight: 500;
   line-height: 1;
@@ -370,7 +370,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
    digeser tanpa memotong pill pertama. */
 .contact-links a:first-child { margin-left: auto; }
 .contact-links a:last-child { margin-right: auto; }
-.contact-links a:hover { border-color: var(--secondary); color: var(--primary); background: var(--secondary); }
+.contact-links a:hover { border-color: #ffffff; color: var(--primary); background: #ffffff; }
 .contact-links svg {
   width: clamp(15px, 1.6vw, 18px);
   height: clamp(15px, 1.6vw, 18px);
@@ -397,8 +397,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   width: 40px; height: 40px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: var(--primary);
-  color: #fff;
+  background: var(--secondary);
+  color: var(--primary);
   font-size: 1rem;
   cursor: pointer;
   z-index: 999;
@@ -408,7 +408,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   transition: opacity var(--transition), visibility var(--transition), transform var(--transition), color var(--transition), border-color var(--transition);
 }
 .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
-.back-to-top:hover { color: var(--primary); border-color: var(--secondary); background: var(--secondary); transform: translateY(0); }
+.back-to-top:hover { color: var(--primary); border-color: #ffffff; background: #ffffff; transform: translateY(0); }
 /* ============ RESPONSIVE ============ */
 @media (max-width: 900px) {
   .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
