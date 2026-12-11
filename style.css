@@ -102,16 +102,6 @@ button {
 .reveal-delay-3 {
   transition-delay: 0.24s;
 }
-.reveal-delay-4 {
-  transition-delay: 0.32s;
-}
-.reveal-delay-5 {
-  transition-delay: 0.4s;
-}
-.reveal-delay-6 {
-  transition-delay: 0.48s;
-}
-
 /* ============ NAVBAR ============ */
 .header {
   position: fixed;
@@ -211,11 +201,6 @@ button {
   display: flex;
   align-items: center;
   padding-top: 80px;
-  background: radial-gradient(
-    ellipse at 82% 45%,
-    rgba(193, 202, 210, 0.12),
-    transparent 36%
-  );
 }
 .hero-container {
   display: grid;
@@ -298,12 +283,13 @@ button {
 }
 
 /* ============ ABOUT ============ */
-.about {
-  background: var(--surface);
-}
 .about-content {
   max-width: 680px;
   margin: 0 auto;
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 .about-text {
   display: flex;
@@ -315,30 +301,36 @@ button {
 }
 
 /* ============ SKILLS ============ */
-.skills {
-  background: var(--bg);
+.skills-marquee {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 4px 0;
 }
-.skills-category {
-  margin-bottom: 40px;
+.skills-marquee.is-animated {
+  overflow: hidden;
+  scrollbar-width: none;
 }
-.skills-category:last-child {
-  margin-bottom: 0;
-}
-.skills-category-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-  color: var(--text);
-  border-left: 3px solid var(--secondary);
-  padding-left: 10px;
-}
-.skills-grid {
+.skills-track {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  width: max-content;
+}
+.skills-track.is-animated {
+  animation: skills-scroll-left 30s linear infinite;
+}
+.skills-track-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+}
+@keyframes skills-scroll-left {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .skill-card {
+  flex: 0 0 80px;
   width: 80px;
   height: 80px;
   display: flex;
@@ -364,9 +356,6 @@ button {
 }
 
 /* ============ JOURNEY ============ */
-.journey {
-  background: var(--surface);
-}
 .timeline {
   position: relative;
   max-width: 680px;
@@ -422,9 +411,6 @@ button {
 }
 
 /* ============ PROJECTS ============ */
-.projects {
-  background: var(--bg);
-}
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -543,16 +529,6 @@ button {
 /* ============ CONTACT ============ */
 /* Spacing mengikuti standar situs: .section 96px/72px, .section-header
    48px/36px, dan gap memakai skala 12px/10px yang sama seperti section lain */
-.contact {
-  background: var(--primary);
-  color: #fff;
-}
-.contact .section-subtitle {
-  color: var(--secondary);
-}
-.contact .section-title {
-  color: #fff;
-}
 /* #contact dirapatkan dengan footer: padding bawah 96px/72px → 24px,
    sehingga jeda ke footer tinggal 24px + 24px padding atas footer (48px).
    Selector .contact.section menimpa padding shorthand .section,
@@ -617,7 +593,7 @@ button {
 .footer {
   border-top: 1px solid var(--border);
   padding: 24px 0;
-  background: var(--surface);
+  background: var(--bg);
 }
 .footer-content {
   display: flex;
@@ -729,10 +705,12 @@ button {
   }
 
   /* ---------- SKILLS ---------- */
-  .skills-grid {
-    gap: 10px;
+  .skills-track-group {
+    gap: 12px;
+    padding-right: 12px;
   }
   .skill-card {
+    flex-basis: 72px;
     width: 72px;
     height: 72px;
   }
@@ -809,6 +787,12 @@ button {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+  .skills-marquee.is-animated {
+    overflow-x: auto;
+  }
+  .skills-track-group[aria-hidden="true"] {
+    display: none;
   }
 }
 

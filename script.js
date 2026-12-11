@@ -31,7 +31,7 @@
   const REVEAL_SELECTOR = [
     ".section-header",
     ".about-text",
-    ".skill-card",
+    ".skills-marquee",
     ".timeline-item",
     ".project-card",
   ].join(", ");
@@ -86,11 +86,31 @@
   }
 
   /* ============================================================
-     2. ANIMASI REVEAL — elemen muncul bertahap saat di-scroll
+     2. MARQUEE SKILLS — gandakan daftar untuk loop tanpa jeda
+     ============================================================ */
+  function initSkillsMarquee() {
+    const marquee = $(".skills-marquee");
+    if (!marquee) return;
+
+    const track = $(".skills-track", marquee);
+    if (!track) return;
+
+    const firstGroup = $(".skills-track-group", track);
+    if (!firstGroup) return;
+
+    const repeatedGroup = firstGroup.cloneNode(true);
+    repeatedGroup.setAttribute("aria-hidden", "true");
+    track.append(repeatedGroup);
+    track.classList.add("is-animated");
+    marquee.classList.add("is-animated");
+  }
+
+  /* ============================================================
+     3. ANIMASI REVEAL — elemen muncul bertahap saat di-scroll
      ============================================================ */
   function applyRevealDelays(selector) {
     $$(selector).forEach((element, index) => {
-      element.classList.add(`reveal-delay-${index}`);
+      element.classList.add(`reveal-delay-${index + 1}`);
     });
   }
 
@@ -98,7 +118,6 @@
     const revealElements = $$(REVEAL_SELECTOR);
 
     revealElements.forEach((element) => element.classList.add("js-reveal"));
-    applyRevealDelays(".skill-card");
     applyRevealDelays(".project-card");
 
     const revealVisibleElements = () => {
@@ -117,7 +136,7 @@
   }
 
   /* ============================================================
-     3. TOMBOL KEMBALI KE ATAS
+     4. TOMBOL KEMBALI KE ATAS
      ============================================================ */
   function initBackToTop() {
     const button = document.createElement("button");
@@ -142,7 +161,7 @@
   }
 
   /* ============================================================
-     4. GAMBAR PROYEK — tampilkan placeholder bila file tidak ada
+     5. GAMBAR PROYEK — tampilkan placeholder bila file tidak ada
      ============================================================ */
   function initImageFallback() {
     $$(".project-image img").forEach((image) => {
@@ -157,6 +176,7 @@
      ============================================================ */
   function boot() {
     initNavigation();
+    initSkillsMarquee();
     initRevealAnimations();
     initBackToTop();
     initImageFallback();
